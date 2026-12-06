@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trabaja con Pizzas Happy</title>
+<style>
+:root{--bg:#1a0f0a;--card:#2a1710;--ink:#fff7e6;--yel:#ffd21f;--red:#e5251b;--grn:#25d366;--mut:#e8cfae;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1a0f0a;--card:#2a1710}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif}
+main{max-width:440px;margin:0 auto;padding:22px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.top{text-align:center}
+.pizza{font-size:3rem}
+h1{margin:0;font-size:2.4rem;color:var(--yel);text-shadow:3px 3px 0 var(--red);letter-spacing:1px;line-height:1}
+.tag{color:var(--mut);margin-top:6px}
+.info{background:var(--card);border:2px solid var(--yel);border-radius:18px;padding:12px 14px;text-align:center;font-size:.95rem;line-height:1.5}
+.info b{color:var(--yel)}
+.offer{background:var(--red);border-radius:14px;padding:10px;text-align:center;font-weight:900;font-size:1.1rem}
+a.btn,.btn{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--yel);border-radius:18px;padding:16px;font-weight:bold;font-size:1.1rem}
+.btn span.i{font-size:1.8rem}
+.btn small{display:block;font-weight:normal;color:var(--mut);font-size:.8rem;margin-top:2px}
+.btn.wa{background:var(--grn);color:#062b12;border-color:var(--grn)}
+.btn.wa small{color:#0b4a22}
+.btn.soon{opacity:.55;border-style:dashed}
+.btn .tagsoon{margin-left:auto;font-size:.7rem;background:var(--yel);color:#2a1710;border-radius:8px;padding:3px 7px}
+.work{display:block;text-align:center;text-decoration:none;color:var(--mut);border:1px dashed var(--mut);border-radius:14px;padding:11px;font-size:.9rem;margin-top:10px}
+.back{display:block;text-align:center;color:var(--mut);text-decoration:none;font-size:.95rem;padding:6px}
+h2{margin:0;text-align:center;font-size:1.5rem;color:var(--yel)}
+.sub{text-align:center;color:var(--mut)}
+.gain{display:block;color:var(--yel);font-size:1.05rem;font-weight:900;margin:3px 0}
+.job{background:var(--card);border:2px solid var(--yel);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.jt{font-weight:bold;font-size:1.2rem}
+.jt .i{font-size:1.6rem;vertical-align:middle}
+.job small{color:var(--mut);font-size:.9rem}
+.more{margin-top:8px;align-self:flex-start;border:1px solid var(--mut);color:var(--mut);background:transparent;border-radius:20px;padding:6px 14px;font-size:.82rem;font-weight:normal;text-decoration:none}
+.req{background:var(--card);border-radius:14px;padding:12px;text-align:center;font-size:.9rem;line-height:1.5;color:var(--mut)}
+.req b{color:var(--yel)}
+.ideal{margin-top:8px;font-size:.92rem;line-height:1.4}
+.ideal b{color:var(--yel)}
+.job.com{border-color:#ff3b4a;box-shadow:0 0 6px #ff3b4a,0 0 16px rgba(255,59,74,.7),inset 0 0 10px rgba(255,59,74,.35)}
+.job.moto{border-color:#3aa0ff;box-shadow:0 0 6px #3aa0ff,0 0 16px rgba(58,160,255,.7),inset 0 0 10px rgba(58,160,255,.35)}
+a.job{color:var(--ink);text-decoration:none;cursor:pointer}
+a.job:active{transform:scale(.99)}
+h1,h2,.balance,.sub,.tag,.hint,.info,.req,.note,.ship,.gain{text-wrap:balance}
+small,.ideal{text-wrap:pretty}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← Volver al inicio</a>
+  <div class="top">
+    <div class="pizza">🍕</div>
+    <h2>Trabaja con Pizzas Happy</h2>
+    <div class="sub">Elige cómo quieres ganar</div>
+  </div>
+
+  <a class="job com" href="aplica-comisionista.html">
+    <div class="jt"><span class="i">💰</span> Comisionista</div>
+    <span class="gain">Gana desde $200 hasta más de&nbsp;$500 por&nbsp;día</span>
+    <small>El límite lo pones tú</small>
+    <div class="ideal"><b>Ideal para ventas en:</b><br>escuelas (prepas, secundarias y primarias), negocios, centros comerciales y más</div>
+    <span class="more">📲 Quiero más información</span>
+  </a>
+
+  <a class="job moto" href="aplica-moto.html">
+    <div class="jt"><span class="i">🏍️</span> Vendedor en moto</div>
+    <span class="gain">Gana desde $1,200 hasta $4,000 a&nbsp;la&nbsp;semana</span>
+    <small>Trabajando de 2 a 8 horas al día</small>
+    <span class="more">📲 Quiero más información</span>
+  </a>
+
+  <div class="req">
+    <b>Requisitos básicos</b><br>
+    Ser mayor de 18&nbsp;años, INE,<br>comprobante de domicilio<br>y teléfono con WhatsApp.<br>
+    Para moto: moto propia con papeles y licencia.
+  </div>
+</main>
+</body>
+</html>

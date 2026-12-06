@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzas Happy</title>
+<style>
+:root{--bg:#1a0f0a;--card:#2a1710;--ink:#fff7e6;--yel:#ffd21f;--red:#e5251b;--grn:#25d366;--mut:#e8cfae;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1a0f0a;--card:#2a1710}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif}
+main{max-width:440px;margin:0 auto;padding:22px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.top{text-align:center}
+.pizza{font-size:3rem}
+h1{margin:0;font-size:2.4rem;color:var(--yel);text-shadow:3px 3px 0 var(--red);letter-spacing:1px;line-height:1}
+.tag{color:var(--mut);margin-top:6px}
+.info{background:var(--card);border:2px solid var(--yel);border-radius:18px;padding:12px 14px;text-align:center;font-size:.95rem;line-height:1.5}
+.info b{color:var(--yel)}
+.offer{background:var(--red);border-radius:14px;padding:10px;text-align:center;font-weight:900;font-size:1.1rem}
+a.btn,.btn{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--yel);border-radius:18px;padding:16px;font-weight:bold;font-size:1.1rem}
+.btn span.i{font-size:1.8rem}
+.btn small{display:block;font-weight:normal;color:var(--mut);font-size:.8rem;margin-top:2px}
+.btn.wa{background:var(--grn);color:#062b12;border-color:var(--grn)}
+.btn.wa small{color:#0b4a22}
+.btn.soon{opacity:.55;border-style:dashed}
+.btn .tagsoon{margin-left:auto;font-size:.7rem;background:var(--yel);color:#2a1710;border-radius:8px;padding:3px 7px}
+.work{display:block;text-align:center;text-decoration:none;color:var(--mut);border:1px dashed var(--mut);border-radius:14px;padding:11px;font-size:.9rem;margin-top:10px}
+h1,h2,.balance,.sub,.tag,.hint,.info,.req,.note,.ship,.gain{text-wrap:balance}
+small,.ideal{text-wrap:pretty}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="pizza">🍕</div>
+    <h1>PIZZAS HAPPY</h1>
+    <div class="tag">Me hace feliz</div>
+  </div>
+
+  <div class="info">
+    <b>Lunes a sábado</b> · 11:00&nbsp;am a 8:00&nbsp;pm<br>
+    📍 Sendero Peatonal, Plaza Los Huacales
+  </div>
+
+  <a class="btn" href="pizzas-happy.html">
+    <span class="i">🍕</span><span>Ver menú y ofertas<small>Elige tu pizza favorita</small></span>
+  </a>
+
+  <a class="btn wa" href="https://wa.me/525646766380?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Pizzas%20Happy">
+    <span class="i">📲</span><span>Haz tu pedido por WhatsApp<small>Respondemos en horario de atención</small></span>
+  </a>
+
+  <a class="work" href="trabaja.html">💼 ¿Te interesa trabajar con nosotros?</a>
+</main>
+</body>
+</html>

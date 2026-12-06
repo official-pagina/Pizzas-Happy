@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pizzas Happy – Aplicar como vendedor en moto</title>
+<style>
+:root{--bg:#1a0f0a;--card:#2a1710;--ink:#fff7e6;--yel:#ffd21f;--red:#e5251b;--grn:#25d366;--mut:#e8cfae;--acc:#3aa0ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1a0f0a;--card:#2a1710}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif}
+main{max-width:440px;margin:0 auto;padding:16px 16px 120px;display:flex;flex-direction:column;gap:14px}
+.back{color:var(--mut);text-decoration:none;font-size:.95rem}
+h1{margin:0;text-align:center;font-size:1.5rem;color:var(--yel)}
+.sub{text-align:center;color:var(--mut);margin-top:-6px}
+.sum{background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px;box-shadow:0 0 6px var(--acc),0 0 16px rgba(58,160,255,.7),inset 0 0 10px rgba(58,160,255,.35)}
+.sum .jt{font-weight:bold;font-size:1.2rem}
+.gain{display:block;color:var(--yel);font-size:1.05rem;font-weight:900;margin:3px 0}
+.sum small{color:var(--mut);font-size:.9rem}
+.ideal{margin-top:8px;font-size:.92rem;line-height:1.4}
+.ideal b{color:var(--yel)}
+.req{background:var(--card);border-radius:14px;padding:12px;text-align:center;font-size:.9rem;line-height:1.5;color:var(--mut)}
+.req b{color:var(--yel)}
+.step{text-align:center;color:var(--mut);font-size:.95rem;margin-top:6px}
+label,.q{display:block;font-size:.95rem;color:var(--ink);margin:12px 0 6px;font-weight:bold}
+input{width:100%;font-size:1rem;padding:11px;border-radius:12px;border:2px solid #5a3a2a;background:#1a0f0a;color:var(--ink);font-family:inherit}
+input.bad{border-color:#ff6a5e}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #5a3a2a;border-radius:20px;padding:9px 14px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.95rem;cursor:pointer}
+.chip.on{border-color:var(--yel);background:#3a2218;color:var(--yel);font-weight:bold}
+.q.bad{color:#ff6a5e}
+.hint{color:var(--mut);font-size:.85rem;text-align:center;min-height:1.2em}
+.send{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
+.send a{display:block;max-width:408px;margin:0 auto;text-align:center;background:var(--grn);color:#062b12;font-weight:900;font-size:1.05rem;padding:15px;border-radius:50px;text-decoration:none}
+.send a.off{opacity:.45}
+h1,h2,.sub,.hint,.req,.gain,.step{text-wrap:balance}
+small,.ideal{text-wrap:pretty}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="trabaja.html">← Volver</a>
+  <h1>Quiero ser vendedor en moto</h1>
+  <div class="sub">Pizzas Happy · Me hace feliz</div>
+
+  <div class="sum">
+    <div class="jt">🏍️ Vendedor en moto</div>
+    <span class="gain">Gana desde $1,200 hasta $4,000 a&nbsp;la&nbsp;semana</span>
+    <small>Trabajando de 2 a 8 horas al día</small>
+  </div>
+
+  <div class="req">
+    <b>Requisitos básicos</b><br>
+    Ser mayor de 18&nbsp;años, INE,<br>comprobante de domicilio<br>y teléfono con WhatsApp.<br>Para moto: moto propia con papeles y licencia.
+  </div>
+
+  <div class="step">Llena tus datos y envíalos por WhatsApp</div>
+  <div>
+    <label for="nm">Tu nombre completo (con apellidos)</label>
+    <input id="nm" type="text" autocomplete="name">
+    <label for="col">Colonia donde vives</label>
+    <input id="col" type="text">
+    <div id="groups"></div>
+  </div>
+  <div class="hint" id="hint">Después te contestamos por WhatsApp con todos los detalles.</div>
+</main>
+
+<div class="send"><a id="send" class="off" href="#">📲 Enviar información para aplicar</a></div>
+
+<script>
+var JOB='vendedor en moto';
+var G=[{"id": "moto", "label": "¿Tienes moto propia con papeles y licencia?", "opts": ["Sí", "No"], "msg": "¿Tengo moto propia con papeles y licencia?"}, {"id": "antes", "label": "¿Has vendido antes?", "opts": ["Sí", "No"], "msg": "¿He vendido antes?"}, {"id": "hor", "label": "¿Qué horario podrías trabajar?", "opts": ["8 am a 12", "12 a 4 pm", "4 a 8 pm", "Cualquiera"], "multi": true, "msg": "Horario"}, {"id": "edad", "label": "¿Eres mayor de 18 años?", "opts": ["Sí", "No"], "msg": "¿Soy mayor de 18 años?"}];
+var sel={};
+var $=function(i){return document.getElementById(i)};
+G.forEach(function(g){sel[g.id]=[]});
+function render(){
+  var h='';
+  G.forEach(function(g){
+    h+='<div class="q" id="q-'+g.id+'">'+g.label+'</div><div class="chips">';
+    g.opts.forEach(function(o){
+      h+='<button type="button" class="chip'+(sel[g.id].indexOf(o)>=0?' on':'')+'" data-g="'+g.id+'" data-o="'+o+'">'+o+'</button>';
+    });
+    h+='</div>';
+  });
+  $('groups').innerHTML=h;
+}
+$('groups').onclick=function(e){
+  var b=e.target.closest('button[data-g]'); if(!b)return;
+  var g=G.filter(function(x){return x.id===b.getAttribute('data-g')})[0], o=b.getAttribute('data-o'), s=sel[g.id], i=s.indexOf(o);
+  if(g.multi){ if(i>=0)s.splice(i,1); else s.push(o); }
+  else { sel[g.id]= i>=0 ? [] : [o]; }
+  $('q-'+g.id).className='q';
+  render(); upd();
+};
+function missing(){
+  var m=[];
+  if(!$('nm').value.trim())m.push('nm');
+  if(!$('col').value.trim())m.push('col');
+  G.forEach(function(g){if(!sel[g.id].length)m.push('q-'+g.id)});
+  return m;
+}
+function msg(){
+  var l=['Hola, quiero aplicar como '+JOB+' de Pizzas Happy:','','Nombre completo: '+$('nm').value.trim(),'Colonia: '+$('col').value.trim()];
+  G.forEach(function(g){l.push(g.msg+': '+sel[g.id].join(', '))});
+  return l.join('\n');
+}
+function upd(){
+  var a=$('send');
+  if(missing().length){a.className='off';a.href='#';return}
+  a.className='';
+  a.href='https://wa.me/525646766380?text='+encodeURIComponent(msg());
+}
+['nm','col'].forEach(function(i){$(i).addEventListener('input',function(){this.className='';upd()})});
+$('send').onclick=function(e){
+  var m=missing();
+  if(m.length){
+    e.preventDefault();
+    m.forEach(function(id){$(id).className=(id.indexOf('q-')===0?'q bad':'bad')});
+    $('hint').textContent='Faltan algunos datos. Revisa los marcados en rojo.';
+    $(m[0]).scrollIntoView({behavior:'smooth',block:'center'});
+  }
+};
+render();
+</script>
+</body>
+</html>
