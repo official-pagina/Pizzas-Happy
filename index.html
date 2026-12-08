@@ -34,6 +34,27 @@ small,.ideal{text-wrap:pretty}
 a.btn.menu{border-color:var(--yel);animation:glowm 1.8s ease-in-out infinite}
 @keyframes glowm{0%,50%{box-shadow:0 0 10px var(--yel),0 0 24px rgba(255,210,31,.65)}75%,100%{box-shadow:0 0 3px rgba(255,210,31,.3)}}
 @media (prefers-reduced-motion: reduce){a.btn.menu{animation:none;box-shadow:0 0 12px var(--yel),0 0 24px rgba(255,210,31,.5)}}
+
+main{min-height:100vh;min-height:100svh}
+.fire{position:relative;margin:auto -16px -28px;height:310px;overflow:hidden;pointer-events:none;flex-shrink:0}
+.fire::before{content:"";position:absolute;left:50%;bottom:-40px;width:520px;height:340px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 70%,rgba(255,140,30,.42),rgba(255,90,10,.16) 45%,transparent 70%);animation:glowf 2.6s ease-in-out infinite}
+@keyframes glowf{0%,100%{opacity:.85}30%{opacity:1}60%{opacity:.75}80%{opacity:.95}}
+.fire svg{position:absolute;left:50%;bottom:26px;width:370px;height:auto;transform:translateX(-50%);overflow:visible}
+.fl{transform-box:fill-box;transform-origin:50% 100%}
+.f1{animation:fa 1.5s ease-in-out infinite}
+.f2{animation:fb 1.1s ease-in-out infinite}
+.f3{animation:fa .9s ease-in-out infinite reverse}
+.f4{animation:fb .7s ease-in-out infinite}
+.t1{animation:fc 1.3s ease-in-out infinite}
+.t2{animation:fc 1s ease-in-out infinite .3s}
+.t3{animation:fc 1.2s ease-in-out infinite .6s}
+@keyframes fa{0%,100%{transform:scale(1,1) skewX(0)}20%{transform:scale(.94,1.07) skewX(3deg)}45%{transform:scale(1.05,.93) skewX(-2deg)}70%{transform:scale(.96,1.06) skewX(-4deg)}}
+@keyframes fb{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(1.07,.92) skewX(-3deg)}55%{transform:scale(.93,1.09) skewX(4deg)}80%{transform:scale(1.03,.97) skewX(1deg)}}
+@keyframes fc{0%,100%{transform:scale(1,.7) translateY(4px);opacity:.75}35%{transform:scale(.9,1.25) translateY(-6px);opacity:1}70%{transform:scale(1.1,.85) translateY(0);opacity:.85}}
+.emb{animation:emb 1.8s ease-in-out infinite}
+@keyframes emb{0%,100%{opacity:.7}50%{opacity:1}}
+.spk{position:absolute;left:0;top:0;width:0;height:0;z-index:1}
+@media (prefers-reduced-motion: reduce){.fire *,.fire::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -58,6 +79,72 @@ a.btn.menu{border-color:var(--yel);animation:glowm 1.8s ease-in-out infinite}
   </a>
 
   <a class="work" href="trabaja.html">💼 ¿Te interesa trabajar con nosotros?</a>
+
+  <div class="fire" id="fire" aria-hidden="true">
+    <svg viewBox="0 0 330 250">
+      <defs>
+        <linearGradient id="gF1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a00"/><stop offset=".6" stop-color="#ff4a00"/><stop offset="1" stop-color="#c81e00" stop-opacity=".0"/></linearGradient>
+        <linearGradient id="gF2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd21f"/><stop offset=".55" stop-color="#ff9a1a"/><stop offset="1" stop-color="#ff6a00" stop-opacity=".0"/></linearGradient>
+        <linearGradient id="gF3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6c8"/><stop offset=".6" stop-color="#ffdf5a"/><stop offset="1" stop-color="#ffb21f" stop-opacity=".0"/></linearGradient>
+        <linearGradient id="gLog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4430"/><stop offset=".5" stop-color="#3a2216"/><stop offset="1" stop-color="#1c0f08"/></linearGradient>
+        <radialGradient id="gRock" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#8a6a52"/><stop offset="1" stop-color="#3b2a20"/></radialGradient>
+        <filter id="bl"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <ellipse cx="165" cy="228" rx="120" ry="14" fill="#ff7a1a" opacity=".35" filter="url(#bl)"/>
+      <!-- piedras -->
+      <ellipse cx="38" cy="226" rx="30" ry="20" fill="url(#gRock)"/>
+      <ellipse cx="82" cy="236" rx="22" ry="13" fill="url(#gRock)"/>
+      <ellipse cx="292" cy="226" rx="30" ry="21" fill="url(#gRock)"/>
+      <ellipse cx="248" cy="238" rx="21" ry="12" fill="url(#gRock)"/>
+      <!-- troncos de atrás -->
+      <g transform="rotate(-38 165 215)"><rect x="75" y="205" width="170" height="20" rx="9" fill="url(#gLog)"/></g>
+      <g transform="rotate(38 165 215)"><rect x="85" y="205" width="170" height="20" rx="9" fill="url(#gLog)"/></g>
+      <!-- brasas -->
+      <ellipse class="emb" cx="165" cy="230" rx="62" ry="10" fill="#ff5a00"/>
+      <ellipse class="emb" cx="165" cy="229" rx="38" ry="6" fill="#ffb21f"/>
+      <!-- llamas -->
+      <g transform="translate(165 228)">
+        <g class="fl f1"><path d="M0 0C-46-6-58-52-34-92-30-66-22-62-18-86-12-120 6-130 4-168 26-134 40-100 38-70 54-84 60-30 36-8 24 0 0 0 0 0Z" fill="url(#gF1)"/></g>
+        <g class="fl f2"><path d="M0 0C-34-4-42-40-24-72-20-52-14-50-10-68-6-96 6-104 4-134 20-108 30-82 28-56 40-66 42-24 26-6 16 0 0 0 0 0Z" fill="url(#gF2)"/></g>
+        <g class="fl f3"><path d="M0 0C-22-2-28-28-16-50-12-36-8-34-4-46-2-66 4-72 3-92 14-72 20-54 18-38 26-44 28-14 16-3 10 0 0 0 0 0Z" fill="url(#gF3)"/></g>
+        <g class="fl f4"><path d="M0 0C-12-1-14-14-8-26-5-18-2-18 0-24 2-34 3-38 2-46 8-36 11-27 9-18 13-20 14-6 8-1 5 0 0 0 0 0Z" fill="#fffbe6"/></g>
+        <g class="fl t1" transform="translate(-34 0)"><path d="M0 0C-12-4-14-26-6-44 0-30 4-30 6-40 14-26 14-8 8-2 5 0 0 0 0 0Z" fill="url(#gF2)"/></g>
+        <g class="fl t2" transform="translate(34 0)"><path d="M0 0C-12-4-14-24-6-40 0-28 4-28 6-36 14-24 14-8 8-2 5 0 0 0 0 0Z" fill="url(#gF1)"/></g>
+        <g class="fl t3" transform="translate(-12 0)"><path d="M0 0C-9-3-10-20-4-32 0-22 3-22 5-30 10-20 10-6 6-1 3 0 0 0 0 0Z" fill="url(#gF3)"/></g>
+      </g>
+      <!-- troncos de frente -->
+      <g transform="rotate(-24 165 222)"><rect x="80" y="214" width="170" height="19" rx="9" fill="url(#gLog)"/><rect x="86" y="216" width="158" height="3" rx="1.5" fill="#8a5a3a" opacity=".55"/></g>
+      <g transform="rotate(24 165 222)"><rect x="80" y="214" width="170" height="19" rx="9" fill="url(#gLog)"/><rect x="86" y="216" width="158" height="3" rx="1.5" fill="#8a5a3a" opacity=".55"/></g>
+      <rect x="155" y="196" width="20" height="46" rx="9" fill="url(#gLog)"/>
+    </svg>
+  </div>
 </main>
+<script>
+(function(){
+  var box=document.getElementById('fire');
+  if(!box||!box.animate)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cols=['#fff2b0','#ffd24a','#ffa21f','#ff7a1a','#ff5a1a'];
+  function spark(){
+    if(document.hidden)return;
+    var W=box.clientWidth,H=box.clientHeight;
+    var x0=W/2+(Math.random()*2-1)*34,y0=H-70-Math.random()*40;
+    var len=7+Math.random()*12,wd=1.2+Math.random()*1.4,c=cols[Math.floor(Math.random()*cols.length)];
+    var rise=120+Math.random()*(H-60),dx=(Math.random()*2-1)*70,ang=dx*.35;
+    var d=document.createElement('i');
+    d.style.cssText='position:absolute;left:0;top:0;width:'+wd+'px;height:'+len+'px;border-radius:2px;background:linear-gradient(to top,rgba(255,255,255,0),'+c+');box-shadow:0 0 8px 2px '+c+';opacity:0;z-index:1';
+    box.appendChild(d);
+    var dur=1800+Math.random()*2200,wob=(Math.random()*2-1)*16;
+    d.animate([
+      {transform:'translate('+x0+'px,'+y0+'px) rotate('+(ang*.4)+'deg)',opacity:0},
+      {transform:'translate('+(x0+dx*.25+wob)+'px,'+(y0-rise*.25)+'px) rotate('+ang*.6+'deg)',opacity:1,offset:.12},
+      {transform:'translate('+(x0+dx*.6-wob)+'px,'+(y0-rise*.6)+'px) rotate('+ang+'deg)',opacity:.85,offset:.55},
+      {transform:'translate('+(x0+dx)+'px,'+(y0-rise)+'px) rotate('+ang+'deg) scale(.4)',opacity:0}
+    ],{duration:dur,easing:'ease-out'}).onfinish=function(){d.remove()};
+  }
+  setInterval(spark,140);
+  for(var i=0;i<8;i++)setTimeout(spark,i*90);
+})();
+</script>
 </body>
 </html>
