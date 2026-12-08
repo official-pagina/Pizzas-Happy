@@ -66,7 +66,28 @@ input.bad,textarea.bad{border-color:#ff3b30;animation:badb 1s ease-in-out infini
 .note b{color:var(--yel)}
 .send{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
 .send a{display:block;max-width:408px;margin:0 auto;text-align:center;background:var(--grn);color:#062b12;font-weight:900;font-size:1.1rem;padding:15px;border-radius:50px;text-decoration:none}
-.send a.off{opacity:.45}
+.send a.off{background:#2f8f55;color:rgba(0,0,0,.5)}
+.send .bar{display:flex;gap:8px;max-width:408px;margin:0 auto;align-items:stretch}
+.send .bar a{margin:0;flex:1;min-width:0}
+.send a#look{flex:0 0 auto;background:rgba(42,23,16,.92);color:var(--yel);border:2px solid var(--yel);font-size:.85rem;padding:0 12px;display:none;align-items:center;line-height:1.15}
+.send .bar a#send{font-size:.95rem;padding:15px 8px;white-space:nowrap}
+.send a#send.pulse{animation:sendpulse .9s ease-out}
+@keyframes sendpulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.85),0 0 14px 2px rgba(37,211,102,.9);transform:scale(1)}40%{transform:scale(1.045)}100%{box-shadow:0 0 0 22px rgba(37,211,102,0),0 0 0 0 rgba(37,211,102,0);transform:scale(1)}}
+.line.it{border:3px solid #d9a441;border-radius:14px;background:rgba(255,210,31,.13);box-shadow:0 0 10px rgba(255,210,31,.25),inset 0 0 12px rgba(255,210,31,.08);padding:12px 14px;margin-bottom:10px}
+.line.it:last-of-type{border-bottom:3px solid #d9a441}
+.line.it.new{animation:itin .8s ease-out}
+.flash2{animation:flash2 1.5s ease-in-out 1!important}
+@keyframes flash2{0%,100%{box-shadow:0 0 0 rgba(255,210,31,0);background-color:rgba(42,23,16,.62)}20%,70%{box-shadow:0 0 0 4px var(--yel),0 0 34px 8px rgba(255,210,31,.9);background-color:rgba(255,210,31,.22)}45%{box-shadow:0 0 0 0 rgba(255,210,31,0);background-color:rgba(42,23,16,.62)}}
+.line.fee{border-radius:12px;padding:10px 12px;margin:4px 0;border:2px solid;border-bottom-width:2px!important}
+.line.fee.ok{background:rgba(37,211,102,.16);border-color:#25d366;color:#7dff9b;font-weight:bold}
+.line.fee.no{background:rgba(255,59,48,.10);border-color:rgba(255,90,80,.55)}
+.line.fee.no span:last-child{color:#ff8a80;font-weight:bold}
+.send a .pr{display:inline-block;color:#000;font-weight:900;text-shadow:0 0 6px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.6)}
+.send a .pr.bump{animation:prbump .9s ease-out}
+@keyframes prbump{0%{transform:scale(1.5);text-shadow:0 0 10px #fff,0 0 22px #fff,0 0 36px rgba(255,255,255,.9)}60%{transform:scale(1.15)}100%{transform:scale(1);text-shadow:0 0 6px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.6)}}
+@media (prefers-reduced-motion: reduce){.send a .pr.bump{animation:none}}
+@keyframes itin{0%{border-color:var(--yel);box-shadow:0 0 14px var(--yel)}100%{border-color:#d9a441;box-shadow:0 0 10px rgba(255,210,31,.25),inset 0 0 12px rgba(255,210,31,.08)}}
+@media (prefers-reduced-motion: reduce){.send a#send.pulse,.line.it.new{animation:none}}
 h1,h2,.balance,.sub,.tag,.hint,.info,.req,.note,.ship,.gain{text-wrap:balance}
 small,.ideal{text-wrap:pretty}
 .gs{display:flex;flex-direction:column;gap:14px;border:2px solid transparent;border-radius:22px;padding:8px;margin:2px -10px;scroll-margin-top:12px;transition:border-color .3s,box-shadow .3s}
@@ -87,6 +108,26 @@ small,.ideal{text-wrap:pretty}
 .combo,.fl,.cart{background:rgba(42,23,16,.62)}
 .slot{background:rgba(31,18,12,.62)}
 .send{z-index:6}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab{background:rgba(42,23,16,.62);border:2px solid var(--yel);color:var(--yel);border-radius:16px;padding:12px 4px;font-weight:900;font-size:.95rem;font-family:inherit;cursor:pointer;line-height:1.2}
+.tab .e{display:block;font-size:1.5rem;margin-bottom:2px}
+.tab small{display:block;font-size:.65rem;font-weight:bold;margin-top:2px}
+.tab[data-soon],.tabs.glow .tab[data-soon]{background:rgba(70,70,70,.45);border-color:#666;color:#9a9a9a;cursor:not-allowed;animation:none;outline:0;filter:grayscale(1)}
+.tab.on{background:var(--yel);color:#2a1710}
+.qlist{display:flex;flex-direction:column;gap:10px}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(42,23,16,.62);border:2px solid #5a3a2a;border-radius:16px;padding:10px 12px}
+.qrow.has{border-color:var(--yel)}
+.qn{display:flex;align-items:center;gap:10px;font-weight:bold;text-align:left}
+.qn .e{font-size:1.6rem}
+.qn small{display:block;font-weight:normal;color:var(--mut);font-size:.8rem}
+.qc{display:flex;align-items:center;gap:10px}
+.qc button{width:38px;height:38px;border-radius:50%;border:2px solid var(--yel);background:transparent;color:var(--yel);font-size:1.4rem;font-weight:900;font-family:inherit;cursor:pointer;line-height:1}
+.qc b{min-width:22px;text-align:center;font-size:1.15rem}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs.glow .tab{outline:3px solid transparent;outline-offset:2px;animation:blinkb 1.3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.tabs.glow .tab{animation:none;outline-color:var(--yel);box-shadow:0 0 10px var(--yel)}}
+.mbtn{background:transparent;border:2px solid #5a3a2a;color:var(--ink);border-radius:14px;padding:11px 4px;font-weight:bold;font-family:inherit;font-size:.9rem;cursor:pointer}
+.mbtn.on{border-color:var(--yel);background:rgba(255,210,31,.14);color:var(--yel)}
 </style>
 </head>
 <body>
@@ -96,8 +137,15 @@ small,.ideal{text-wrap:pretty}
     <h1>PIZZAS HAPPY 🍕</h1>
     <div class="tag">Arma tu pedido a domicilio</div>
   </div>
-  <div class="ship">🚚 Entrega a domicilio SIN COSTO</div>
+  <div class="ship">¡Envío GRATIS con cualquier combo!<br><span style="font-size:.85rem;font-weight:bold">o si tu pedido es de $200 o más</span></div>
 
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="combos" type="button"><span class="e">🎁</span>Combos</button>
+    <button class="tab" data-t="slices" data-soon="1" aria-disabled="true" type="button"><span class="e">🍕</span>Rebanadas<small>En construcción</small></button>
+    <button class="tab" data-t="drinks" data-soon="1" aria-disabled="true" type="button"><span class="e">🥤</span>Bebidas<small>En construcción</small></button>
+  </div>
+
+  <div id="p-combos">
   <div class="gs" id="g1">
   <div class="step big" id="top1"><i>1</i><h2>Elige tu combo</h2></div>
   <div class="combos">
@@ -114,50 +162,77 @@ small,.ideal{text-wrap:pretty}
     <div class="slot" id="s1">Pizza 2<b>—</b></div>
   </div>
   <div class="flavors" id="fl"></div>
-  <button class="rep" id="rep" type="button" style="display:none">👯 Repetir este sabor en la otra pizza</button>
+  <button class="rep" id="rep" type="button" style="display:none">Repetir este sabor en la otra pizza</button>
   <div class="row">
     <button class="sm" id="clr" type="button">Quitar selecciones</button>
   </div>
   </div>
 
-  <button class="add" id="add" type="button" disabled>➕ Agregar al pedido</button>
+  <button class="add" id="add" type="button" disabled>Agregar al pedido</button>
   <div class="hint" id="hint">Primero elige un combo</div>
+  </div>
+
+  <div id="p-slices" style="display:none">
+  <div class="gs" id="gs">
+  <div class="step big"><h2>Elige tus rebanadas</h2></div>
+  <div class="qlist" id="sl-list"></div>
+  <div class="hint">$30 cada una. Pasa por ellas al local o pídelas a domicilio: envío $30, gratis en pedidos de $200 o más.</div>
+  </div>
+  </div>
+
+  <div id="p-drinks" style="display:none">
+  <div class="gs" id="gd">
+  <div class="step big"><h2>Elige tus bebidas</h2></div>
+  <div class="qlist" id="dr-list"></div>
+  </div>
+  </div>
 
   <div class="gs" id="gc">
   <div class="step big"><i>3</i><h2>Confirma tu pedido</h2></div>
   <div class="cart" id="cart"></div>
-  <button class="again" id="again" type="button" style="display:none">➕ Pedir otro combo</button>
-  <button class="conf" id="conf" type="button" style="display:none">✅ Confirmar pedido</button>
+  <button class="again" id="again" type="button" style="display:none">Pedir algo más</button>
+  <button class="conf" id="conf" type="button" style="display:none">Confirmar pedido</button>
   </div>
 
   <div class="gs" id="g4">
-  <div class="step big"><i>4</i><h2>Escribe tu dirección</h2></div>
-  <div class="miss" id="miss">⚠️ Escribe el nombre del pedido y la dirección (o comparte tu ubicación)</div>
+  <div class="step big"><i>4</i><h2 id="t4">Escribe tu dirección</h2></div>
+  <div id="modeBox" style="display:none"><div class="modes"><button class="mbtn on" data-m="dom" type="button">A domicilio</button><button class="mbtn" data-m="rec" type="button">Paso al local</button></div></div>
+  <div class="miss" id="miss">Escribe el nombre del pedido y la dirección (o comparte tu ubicación)</div>
   <div>
     <label for="nm">Tu nombre</label>
     <input id="nm" type="text" autocomplete="name">
+    <div id="addrBox">
     <label for="ad">Dirección, colonia y referencias (o comparte tu ubicación)</label>
     <textarea id="ad" rows="3"></textarea>
-    <button class="locbtn" id="loc" type="button">📍 Compartir mi ubicación actual</button>
+    <button class="locbtn" id="loc" type="button">Compartir mi ubicación actual</button>
     <div class="hint" id="locst">Así el repartidor llega directo a tu casa. Solo se usa para enviar tu pedido.</div>
-    <div class="hint" style="font-size:.78rem">Si no te deja, envíala desde WhatsApp:<br>➕ (o clip 📎) → Ubicación → Enviar tu ubicación actual</div>
+    <div class="hint" style="font-size:.78rem">Si no te deja, envíala desde WhatsApp:<br>el botón + (o el clip) → Ubicación → Enviar tu ubicación actual</div>
+    </div>
     <label for="nt">Algo más que debamos saber (opcional)</label>
     <input id="nt" type="text">
   </div>
   </div>
 
   <div class="note">
-    🍕 <b>Rebanada: $30</b> · solo en el local<br>
+    🍕 <b>Rebanada: $30</b> · en el local o a domicilio<br>
     <b>Lunes a sábado</b> · 11:00&nbsp;am a 8:00&nbsp;pm<br>
-    📍 Sendero Peatonal, Plaza Los Huacales
+    Sendero Peatonal, Plaza Los Huacales
   </div>
 </main>
 
-<div class="send"><a id="send" class="off" href="#">📲 Enviar pedido por WhatsApp</a></div>
+<div class="send"><div class="bar"><a id="look" href="#cart">Mirar pedido</a><a id="send" class="off" href="#">Enviar pedido por WhatsApp</a></div></div>
 
 <script>
-var FL=[{n:'Pepperoni',e:'🍕'},{n:'Hawaiana',e:'🍍'},{n:'Mexicana',e:'🌶️'},{n:'Doble queso',e:'🧀'}];
+var FL=[{n:'Pepperoni',e:'🍕'},{n:'Hawaiana',e:'🍍'},{n:'Mexicana',e:'🌶'},{n:'Doble queso',e:'🧀'}];
 var CB={m:{n:'2 pizzas medianas',p:199},g:{n:'2 pizzas grandes',p:299}};
+var SLP=30;
+var DR=[{n:'Refresco 600 ml',e:'🥤',p:20},{n:'Agua 600 ml',e:'💧',p:12}];
+var ex={s0:0,s1:0,s2:0,s3:0,d0:0,d1:0},tab='combos',mode='dom';
+function exInfo(k){var i=+k.slice(1);return k[0]==='s'?{n:'Rebanada '+FL[i].n.toLowerCase(),np:'rebanadas de '+FL[i].n.toLowerCase(),e:FL[i].e,p:SLP}:{n:DR[i].n,np:DR[i].n,e:DR[i].e,p:DR[i].p}}
+function exCount(){var c=0;for(var k in ex)c+=ex[k];return c}
+function exTotal(){var t=0;for(var k in ex)t+=ex[k]*exInfo(k).p;return t}
+function hasItems(){return cart.length>0||exCount()>0}
+function eff(){return cart.length?'dom':mode}
 var combo=null,picks=[null,null],target=null,cart=[],loc=null,viaWa=false,stage=null,wantMore=false,confirmed=false;
 var $=function(i){return document.getElementById(i)};
 function hint(t){$('hint').textContent=t}
@@ -185,52 +260,89 @@ function renderFl(){
   else hint('Listo. Agrega este combo a tu pedido');
   guide();
 }
+function renderEx(){
+  var h='',d='';
+  FL.forEach(function(f,i){var k='s'+i;h+=qrow(k,f.e,f.n,'$'+SLP+' por rebanada')});
+  DR.forEach(function(x,i){var k='d'+i;d+=qrow(k,x.e,x.n,'$'+x.p)});
+  $('sl-list').innerHTML=h;$('dr-list').innerHTML=d;
+}
+function qrow(k,e,n,s){return '<div class="qrow'+(ex[k]?' has':'')+'" id="q-'+k+'"><span class="qn"><span class="e">'+e+'</span><span>'+n+'<small>'+s+'</small></span></span><span class="qc"><button type="button" data-q="'+k+'" data-v="-1" aria-label="Quitar">−</button><b>'+ex[k]+'</b><button type="button" data-q="'+k+'" data-v="1" aria-label="Agregar">+</button></span></div>'}
+function renderMode(){
+  var show=!cart.length&&exCount()>0;
+  $('modeBox').style.display=show?'block':'none';
+  var e=eff();
+  [].forEach.call(document.querySelectorAll('.mbtn'),function(b){b.className='mbtn'+(b.getAttribute('data-m')===e?' on':'')});
+  $('addrBox').style.display=e==='rec'?'none':'block';
+  $('t4').textContent=e==='rec'?'Escribe tu nombre':'Escribe tu dirección';
+}
 function renderCart(){
   var c=$('cart');
-  if(!cart.length){c.innerHTML='<div class="empty">Aún no has agregado nada</div>'}
+  if(!hasItems()){c.innerHTML='<div class="empty">Aún no has agregado nada</div>'}
   else{
-    var t=0,h='';
+    var h='';
     cart.forEach(function(x,i){
-      t+=CB[x.c].p;
-      h+='<div class="line"><span><b>'+CB[x.c].n+'</b><br>'+FL[x.f[0]].n+' + '+FL[x.f[1]].n+'<br><button type="button" class="dup" data-r="'+i+'">👯 Repetir este combo</button></span><span>$'+CB[x.c].p+' <button type="button" data-d="'+i+'">✕</button></span></div>';
+      h+='<div class="line it"><span><b>'+CB[x.c].n+'</b><br>'+FL[x.f[0]].n+' + '+FL[x.f[1]].n+'<br><button type="button" class="dup" data-r="'+i+'">Repetir este combo</button></span><span>$'+CB[x.c].p+' <button type="button" data-d="'+i+'">✕</button></span></div>';
     });
-    c.innerHTML=h+'<div class="total"><span>Total</span><span>$'+t+'</span></div>';
+    for(var k in ex){if(ex[k]){var q=exInfo(k);h+='<div class="line it"><span><b>'+ex[k]+' × '+q.n+'</b></span><span>$'+(ex[k]*q.p)+' <button type="button" data-x="'+k+'">✕</button></span></div>'}}
+    c.innerHTML=h+'<div id="tot">'+totHTML()+'</div>';
   }
   confirmed=false;
-  $('again').style.display=cart.length?'block':'none';
-  $('conf').style.display=cart.length?'block':'none';
-  $('conf').textContent='✅ Confirmar pedido';
-  upd();
+  $('again').style.display=hasItems()?'block':'none';
+  $('conf').style.display=hasItems()?'block':'none';
+  $('conf').textContent='Confirmar pedido';
+  renderMode();upd();
 }
-function total(){return cart.reduce(function(a,x){return a+CB[x.c].p},0)}
+var FEE=30,FREEFROM=200;
+function sub(){return cart.reduce(function(a,x){return a+CB[x.c].p},0)+exTotal()}
+function fee(){return(eff()==='dom'&&cart.length===0&&exCount()>0&&exTotal()<FREEFROM)?FEE:0}
+function total(){return sub()+fee()}
+function feeLine(){
+  if(!hasItems()||eff()!=='dom')return '';
+  if(cart.length||exTotal()>=FREEFROM)return '<div class="line fee ok"><span>Envío a domicilio</span><span>GRATIS</span></div>';
+  return '<div class="line fee no"><span>Envío a domicilio<br><small style="color:var(--mut);font-size:.75rem">Gratis en pedidos de $'+FREEFROM+' o más (te faltan $'+(FREEFROM-exTotal())+')</small></span><span>$'+FEE+'</span></div>';
+}
+function totHTML(){return feeLine()+'<div class="total"><span>Total</span><span>$'+total()+'</span></div>'}
+function updTot(){var e=$('tot');if(e)e.innerHTML=totHTML()}
 function nmOk(){return $('nm').value.trim().length>=2}
 function adOk(){return $('ad').value.trim().length>=6}
-function ready(){return nmOk()&&(adOk()||!!loc||viaWa)}
-function missTxt(){var n=!nmOk(),d=!(adOk()||loc||viaWa);
-  return '⚠️ '+(n&&d?'Falta tu nombre y tu dirección (o comparte tu ubicación)':n?'Falta tu nombre':'Falta tu dirección o compartir tu ubicación')}
+function ready(){return nmOk()&&(eff()==='rec'||adOk()||!!loc||viaWa)}
+function missTxt(){var n=!nmOk(),d=eff()==='dom'&&!(adOk()||loc||viaWa);
+  return ''+(n&&d?'Falta tu nombre y tu dirección (o comparte tu ubicación)':n?'Falta tu nombre':'Falta tu dirección o compartir tu ubicación')}
 function msg(){
-  var l=['Hola, quiero hacer un pedido a domicilio en Pizzas Happy:',''];
-  cart.forEach(function(x,i){l.push((i+1)+') '+CB[x.c].n+' ($'+CB[x.c].p+'): '+FL[x.f[0]].n+' y '+FL[x.f[1]].n)});
-  l.push('','Total: $'+total()+' (envío sin costo)','','Nombre: '+$('nm').value.trim(),'Dirección: '+($('ad').value.trim()||(loc?'(ver ubicación)':'(te envío mi ubicación por WhatsApp)')));
-  if(loc)l.push('Ubicación: https://www.google.com/maps?q='+loc.lat+','+loc.lng);
-  var n=$('nt').value.trim(); if(n)l.push('Notas: '+n);
+  var rec=eff()==='rec';
+  var l=[rec?'Hola, quiero hacer un pedido para recoger en el local de Pizzas Happy:':'Hola, quiero hacer un pedido a domicilio en Pizzas Happy:',''];
+  var n=0;
+  cart.forEach(function(x){n++;l.push(n+') '+CB[x.c].n+' ($'+CB[x.c].p+'): '+FL[x.f[0]].n+' y '+FL[x.f[1]].n)});
+  for(var k in ex){if(ex[k]){n++;var q=exInfo(k);l.push(n+') '+ex[k]+' × '+q.n+' ($'+(ex[k]*q.p)+')')}}
+  if(!rec)l.push('', fee()?'Envío a domicilio: $'+fee():'Envío a domicilio: gratis');
+  l.push('','Total: $'+total(),'','Nombre: '+$('nm').value.trim());
+  if(rec)l.push('Paso a recogerlo al local');
+  else{
+    l.push('Dirección: '+($('ad').value.trim()||(loc?'(ver ubicación)':'(te envío mi ubicación por WhatsApp)')));
+    if(loc)l.push('Ubicación: https://www.google.com/maps?q='+loc.lat+','+loc.lng);
+  }
+  var nt=$('nt').value.trim(); if(nt)l.push('Notas: '+nt);
   return l.join('\n');
 }
 function guide(){
   var nf=picks.filter(function(p){return p!==null}).length, s;
-  if(combo!==null) s=(nf<2)?'g2':'g3';
-  else if(cart.length===0||wantMore) s='g1';
+  var dom=eff()==='dom';
+  if(tab==='combos'&&combo!==null) s=(nf<2)?'g2':'g3';
+  else if(wantMore===true) s='gt';
+  else if(wantMore==='tab') s={combos:'g1',slices:'gs',drinks:'gd'}[tab];
+  else if(!hasItems()) s={combos:'g1',slices:'gs',drinks:'gd'}[tab];
   else if(!confirmed) s='gc';
-  else if(!nmOk()||!(adOk()||loc||viaWa)) s='g4';
-  else if(!(loc||viaWa)) s='gl';
+  else if(!nmOk()||(dom&&!(adOk()||loc||viaWa))) s='g4';
+  else if(dom&&!(loc||viaWa)) s='gl';
   else s='g5';
-  ['g1','g2','gc','g4'].forEach(function(id){$(id).className='gs'+(s===id?' on':'')});
+  ['g1','g2','gs','gd','gc','g4'].forEach(function(id){$(id).className='gs'+(s===id?' on':'')});
+  $('tabs').className='tabs'+(s==='gt'?' glow':'');
   $('add').className='add'+(s==='g3'?' glow':'');
   $('send').classList.toggle('glow',s==='g5');
   $('loc').classList.toggle('glow',s==='gl');
   if(s!==stage){
-    var O=['g1','g2','g3','gc','g4','gl','g5'];
-    if(stage!==null&&O.indexOf(s)>O.indexOf(stage))(function(f,g){setTimeout(function(){trail(f,g)},0)})(stage,s);
+    var O=['g1','gs','gd','g2','g3','gc','g4','gl','g5'];
+    if(stage!==null&&(s==='gt'||stage==='gt'||O.indexOf(s)>O.indexOf(stage)))(function(f,g){window._tr=(window._tr||0)+1;setTimeout(function(){trail(f,g)},0)})(stage,s);
     stage=s;
   }
 }
@@ -240,15 +352,17 @@ document.addEventListener('click',function(e){
   if(!el)return; var r=el.getBoundingClientRect();
   lastTap={x:r.left+r.width/2+scrollX,y:r.top+r.height/2+scrollY};
 },true);
-function trail(from,to){
+function trail(from,to,cnt){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var tg={g2:'s0',g3:'add',gc:'conf',g4:'nm',gl:'loc',g5:'send'}[to], b=tg&&$(tg);
-  if(!b||!document.body.animate&&!b.animate)return;
-  var rb=b.getBoundingClientRect(), X1=rb.left+rb.width/2+scrollX, Y1=rb.top+rb.height/2+scrollY;
+  var TG={g1:['c-m','c-g'],g2:['s0','s1'],g3:['add'],gc:['conf'],g4:['nm','ad'],gl:['loc'],g5:['send'],gs:['q-s0','q-s1','q-s2','q-s3'],gd:['q-d0','q-d1']}[to];
+  var els=to==='gt'?[].slice.call(document.querySelectorAll('#tabs .tab:not([data-soon])')):(TG||[]).map($).filter(Boolean);
+  els=els.filter(function(e){var q=e.getBoundingClientRect();return q.width>0});
+  if(!els.length||!document.body.animate)return;
+  var rb=els[0].getBoundingClientRect(), X1=rb.left+rb.width/2+scrollX, Y1=rb.top+rb.height/2+scrollY;
   var X0,Y0;
   if(lastTap){X0=lastTap.x;Y0=lastTap.y}
-  else{var ids={g1:'g1',g2:'g2',g3:'add',gc:'gc',g4:'g4'},a=$(ids[from]);if(!a)return;var ra=a.getBoundingClientRect();X0=ra.left+ra.width/2+scrollX;Y0=ra.bottom+scrollY}
-  var W=document.documentElement.clientWidth,N=18,maxd=0;
+  else{var ids={g1:'g1',g2:'g2',gs:'gs',gd:'gd',g3:'add',gc:'gc',g4:'g4'},a=$(ids[from]);if(!a)return;var ra=a.getBoundingClientRect();X0=ra.left+ra.width/2+scrollX;Y0=ra.bottom+scrollY}
+  var W=document.documentElement.clientWidth,N=cnt||18,maxd=0;
   if(Math.hypot(X1-X0,Y1-Y0)<30)return;
   var w=document.createElement('div');
   w.style.cssText='position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:0';
@@ -259,13 +373,15 @@ function trail(from,to){
   var ks=Object.keys(P),n=1+Math.floor(Math.random()*3),md=[];
   while(md.length<n){var c=ks[Math.floor(Math.random()*ks.length)];if(md.indexOf(c)<0)md.push(c)}
   var pal=md.map(function(k){return P[k]});
-  var dx=X1-X0,dy=Y1-Y0,L=Math.hypot(dx,dy),px=-dy/L,py=dx/L;
   function ease(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2}
   for(var k=0;k<N;k++){
+    var eb=els[k%els.length].getBoundingClientRect();
+    X1=eb.left+eb.width/2+scrollX;Y1=eb.top+eb.height/2+scrollY;
+    var dx=X1-X0,dy=Y1-Y0,L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L;
     var amp=Math.random()<.3?(Math.random()*2-1)*12:(Math.random()*2-1)*W*.95,
         along=.3+Math.random()*.4,
         sx=X0+(Math.random()*2-1)*12, sy=Y0+(Math.random()*2-1)*8,
-        ex=X1+(Math.random()*2-1)*14, ey=Y1+(Math.random()*2-1)*6,
+        ex=X1+(Math.random()*2-1)*Math.min(30,eb.width/3), ey=Y1+(Math.random()*2-1)*6,
         cx=sx+(ex-sx)*along+px*amp, cy=sy+(ey-sy)*along+py*amp;
     var len=14+Math.random()*16, wd=2+Math.random()*1.6;
     var d=document.createElement('i');
@@ -287,10 +403,18 @@ function trail(from,to){
   setTimeout(function(){w.remove()},maxd+150);
 }
 function upd(){updBtn();guide()}
+var lastTot=0;
+function pulseSend(){var a=$('send');a.classList.remove('pulse');void a.offsetWidth;a.classList.add('pulse');var p=a.querySelector('.pr');if(p){p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}}
+$('look').onclick=function(e){e.preventDefault();var c=$('cart'),q=c.getBoundingClientRect();
+  window.scrollTo({top:Math.max(0,q.top+scrollY-(innerHeight-q.height)/2+20),behavior:'smooth'});
+  var g=$('gc');g.classList.remove('flash2');void g.offsetWidth;setTimeout(function(){g.classList.add('flash2')},350);setTimeout(function(){g.classList.remove('flash2')},2000)};
 function updBtn(){
   var a=$('send');
-  if(!cart.length){a.className='off';a.href='#';a.textContent='📲 Enviar pedido por WhatsApp';return}
-  a.className=ready()?'':'off';a.textContent='📲 Enviar pedido · $'+total();
+  $('look').style.display=hasItems()?'flex':'none';
+  var T=hasItems()?total():0;
+  var chg=T!==lastTot;lastTot=T;
+  if(!hasItems()){a.className='off';a.href='#';a.textContent='Enviar pedido por WhatsApp';if(chg)pulseSend();return}
+  a.className=ready()?'':'off';a.innerHTML='Enviar pedido · <span class="pr">$'+total()+'</span>';if(chg)pulseSend();
   if(ready())a.href='https://wa.me/525646766380?text='+encodeURIComponent(msg());else a.href='#';
 }
 $('c-m').onclick=function(){setCombo('m')};
@@ -303,7 +427,7 @@ function setCombo(k){
 }
 $('fl').onclick=function(e){
   var b=e.target.closest('button[data-i]'); if(!b)return;
-  if(!combo){hint('Primero elige un combo 👆');return}
+  if(!combo){hint('Primero elige un combo');return}
   var i=+b.getAttribute('data-i');
   if(target!==null){
     if(picks[target]===i)picks[target]=null; else picks[target]=i;
@@ -326,7 +450,7 @@ $('rep').onclick=function(){
 $('clr').onclick=function(){picks=[null,null];target=null;renderFl()};
 document.querySelector('.slots').onclick=function(e){
   var s=e.target.closest('.slot'); if(!s)return;
-  if(!combo){hint('Primero elige un combo 👆');return}
+  if(!combo){hint('Primero elige un combo');return}
   var k=+s.id.slice(1);
   target=(target===k)?null:k; renderFl();
 };
@@ -336,9 +460,33 @@ $('add').onclick=function(){
   picks=[null,null];target=null;combo=null;wantMore=false;
   $('c-m').className='combo';$('c-g').className='combo';
   renderFl();renderCart();
-  hint('Combo agregado. Escribe tu dirección o toca «Pedir otro combo»');
+  hint('Combo agregado. Revisa tu pedido o toca «Pedir algo más»');
+};
+$('tabs').onclick=function(e){
+  var b=e.target.closest('button[data-t]'); if(!b||b.hasAttribute('data-soon'))return;
+  tab=b.getAttribute('data-t');if(wantMore)wantMore='tab';
+  [].forEach.call(document.querySelectorAll('.tab'),function(x){x.className='tab'+(x===b?' on':'')});
+  $('p-combos').style.display=tab==='combos'?'block':'none';
+  $('p-slices').style.display=tab==='slices'?'block':'none';
+  $('p-drinks').style.display=tab==='drinks'?'block':'none';
+  var t0=window._tr||0;guide();
+  if((window._tr||0)===t0)setTimeout(function(){trail('gt',{combos:'g1',slices:'gs',drinks:'gd'}[tab])},0);
+};
+function qty(e){
+  var b=e.target.closest('button[data-q]'); if(!b)return;
+  var k=b.getAttribute('data-q'),v=+b.getAttribute('data-v');
+  ex[k]=Math.max(0,Math.min(20,ex[k]+v));wantMore=false;
+  var t0=window._tr||0;renderEx();renderCart();
+  if(v>0&&(window._tr||0)===t0)setTimeout(function(){trail(tab==='slices'?'gs':'gd','gc',4)},0);
+}
+$('sl-list').onclick=qty;$('dr-list').onclick=qty;
+document.querySelector('.modes').onclick=function(e){
+  var b=e.target.closest('button[data-m]'); if(!b)return;
+  mode=b.getAttribute('data-m');renderMode();updTot();upd();
 };
 $('cart').onclick=function(e){
+  var x=e.target.closest('button[data-x]');
+  if(x){ex[x.getAttribute('data-x')]=0;renderEx();renderCart();return}
   var r=e.target.closest('button[data-r]');
   if(r){var j=+r.getAttribute('data-r');cart.splice(j+1,0,{c:cart[j].c,f:cart[j].f.slice()});renderCart();return}
   var b=e.target.closest('button[data-d]'); if(!b)return;
@@ -351,8 +499,8 @@ $('loc').onclick=function(){
   st.textContent='Buscando tu ubicación…';
   navigator.geolocation.getCurrentPosition(function(p){
     loc={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6)};
-    st.textContent='✅ Ubicación lista. Se enviará con tu pedido.';
-    $('loc').textContent='📍 Actualizar mi ubicación';
+    st.textContent='Ubicación lista. Se enviará con tu pedido.';
+    $('loc').textContent='Actualizar mi ubicación';
     $('ad').className='';if(ready())$('miss').className='miss';
     upd();
   },function(err){
@@ -367,28 +515,28 @@ $('loc').onclick=function(){
     st.textContent=m;
   },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 };
-$('conf').onclick=function(){confirmed=true;this.textContent='✅ Pedido confirmado';wantMore=false;guide()};
-$('again').onclick=function(){wantMore=true;guide();$('top1').scrollIntoView({behavior:'smooth',block:'start'});hint('Elige tu siguiente combo')};
+$('conf').onclick=function(){confirmed=true;this.textContent='Pedido confirmado';wantMore=false;guide()};
+$('again').onclick=function(){wantMore=true;guide();window.scrollTo({top:0,behavior:'smooth'});hint('Elige qué más quieres pedir: combos, rebanadas o bebidas')};
 ['nm','ad','nt'].forEach(function(i){$(i).addEventListener('input',function(){this.className='';if(ready())$('miss').className='miss';else if($('miss').className==='miss on')$('miss').textContent=missTxt();upd()})});
 $('send').onclick=function(e){
-  if(!cart.length){e.preventDefault();hint('Agrega al menos un combo a tu pedido');window.scrollTo(0,0);return}
+  if(!hasItems()){e.preventDefault();hint('Agrega al menos un producto a tu pedido');window.scrollTo(0,0);return}
   if(!ready()){
     e.preventDefault();
     if(!$('nm').value.trim())$('nm').className='bad';
-    if(!$('ad').value.trim()&&!loc&&!viaWa)$('ad').className='bad';
+    if(eff()==='dom'&&!$('ad').value.trim()&&!loc&&!viaWa)$('ad').className='bad';
     $('miss').textContent=missTxt();$('miss').className='miss on';$('miss').scrollIntoView({behavior:'smooth',block:'center'});return;
   }
   setTimeout(function(){
-    cart=[];combo=null;picks=[null,null];target=null;loc=null;viaWa=false;confirmed=false;$('miss').className='miss';wantMore=false;stage=null;
+    cart=[];for(var kx in ex)ex[kx]=0;mode='dom';combo=null;picks=[null,null];target=null;loc=null;viaWa=false;confirmed=false;$('miss').className='miss';wantMore=false;stage=null;
     ['nm','ad','nt'].forEach(function(i){$(i).value='';$(i).className=''});
     $('locst').textContent='Así el repartidor llega directo a tu casa. Solo se usa para enviar tu pedido.';
     $('c-m').className='combo';$('c-g').className='combo';
-    renderFl();renderCart();
-    hint('✅ Pedido enviado. Si quieres pedir otra vez, elige un combo.');
+    renderEx();renderFl();renderCart();
+    hint('Pedido enviado. Si quieres pedir otra vez, elige un combo.');
     window.scrollTo({top:0,behavior:'smooth'});
   },1500);
 };
-renderFl();renderCart();
+renderEx();renderFl();renderCart();
 </script>
 </body>
 </html>
