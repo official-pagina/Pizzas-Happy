@@ -14,19 +14,26 @@ main{max-width:440px;margin:0 auto;padding:22px 16px 28px;display:flex;flex-dire
 .pizza{font-size:3rem}
 h1{margin:0;font-size:2.4rem;color:var(--yel);text-shadow:3px 3px 0 var(--red);letter-spacing:1px;line-height:1}
 .tag{color:var(--mut);margin-top:6px}
-.info{background:var(--card);border:2px solid var(--yel);border-radius:18px;padding:12px 14px;text-align:center;font-size:.95rem;line-height:1.5}
-.info b{color:var(--yel)}
+.info{text-align:center;font-size:.85rem;line-height:1.55;color:var(--mut);padding:0 8px}
+.info b{color:var(--ink)}
 .offer{background:var(--red);border-radius:14px;padding:10px;text-align:center;font-weight:900;font-size:1.1rem}
 a.btn,.btn{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--yel);border-radius:18px;padding:16px;font-weight:bold;font-size:1.1rem}
 .btn span.i{font-size:1.8rem}
 .btn small{display:block;font-weight:normal;color:var(--mut);font-size:.8rem;margin-top:2px}
 .btn.wa{background:var(--grn);color:#062b12;border-color:var(--grn)}
 .btn.wa small{color:#0b4a22}
+a.btn.menu{padding:20px 16px;font-size:1.2rem}
+a.btn.wa{padding:10px 14px;font-size:.95rem;gap:10px;width:88%;align-self:center;border-radius:16px}
+.btn.wa span.i{font-size:1.3rem}
+.btn.wa small{font-size:.72rem}
 .btn.soon{opacity:.55;border-style:dashed}
 .btn .tagsoon{margin-left:auto;font-size:.7rem;background:var(--yel);color:#2a1710;border-radius:8px;padding:3px 7px}
 .work{display:block;text-align:center;text-decoration:none;color:var(--mut);border:1px dashed var(--mut);border-radius:14px;padding:11px;font-size:.9rem;margin-top:10px}
 h1,h2,.balance,.sub,.tag,.hint,.info,.req,.note,.ship,.gain{text-wrap:balance}
 small,.ideal{text-wrap:pretty}
+a.btn.menu{border-color:var(--yel);animation:glowm 1.8s ease-in-out infinite}
+@keyframes glowm{0%,50%{box-shadow:0 0 10px var(--yel),0 0 24px rgba(255,210,31,.65)}75%,100%{box-shadow:0 0 3px rgba(255,210,31,.3)}}
+@media (prefers-reduced-motion: reduce){a.btn.menu{animation:none;box-shadow:0 0 12px var(--yel),0 0 24px rgba(255,210,31,.5)}}
 </style>
 </head>
 <body>
@@ -42,12 +49,12 @@ small,.ideal{text-wrap:pretty}
     📍 Sendero Peatonal, Plaza Los Huacales
   </div>
 
-  <a class="btn" href="pizzas-happy.html">
+  <a class="btn menu" href="pizzas-happy.html">
     <span class="i">🍕</span><span>Ver menú y ofertas<small>Elige tu pizza favorita</small></span>
   </a>
 
   <a class="btn wa" href="https://wa.me/525646766380?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Pizzas%20Happy">
-    <span class="i">📲</span><span>Haz tu pedido por WhatsApp<small>Respondemos en horario de atención</small></span>
+    <span class="i">📲</span><span>Pedido rápido por WhatsApp<small>Respondemos en horario de atención</small></span>
   </a>
 
   <a class="work" href="trabaja.html">💼 ¿Te interesa trabajar con nosotros?</a>
