@@ -35,7 +35,8 @@ a.btn.menu{border-color:var(--yel);animation:glowm 1.8s ease-in-out infinite}
 @keyframes glowm{0%,50%{box-shadow:0 0 10px var(--yel),0 0 24px rgba(255,210,31,.65)}75%,100%{box-shadow:0 0 3px rgba(255,210,31,.3)}}
 @media (prefers-reduced-motion: reduce){a.btn.menu{animation:none;box-shadow:0 0 12px var(--yel),0 0 24px rgba(255,210,31,.5)}}
 
-main{min-height:100vh;min-height:100svh}
+main{min-height:100vh;min-height:100svh;position:relative;z-index:1}
+#sparks{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none}
 .fire{position:relative;margin:auto -16px -28px;height:310px;overflow:hidden;pointer-events:none;flex-shrink:0}
 .fire::before{content:"";position:absolute;left:50%;bottom:-40px;width:520px;height:340px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 70%,rgba(255,140,30,.42),rgba(255,90,10,.16) 45%,transparent 70%);animation:glowf 2.6s ease-in-out infinite}
 @keyframes glowf{0%,100%{opacity:.85}30%{opacity:1}60%{opacity:.75}80%{opacity:.95}}
@@ -58,6 +59,7 @@ main{min-height:100vh;min-height:100svh}
 </style>
 </head>
 <body>
+<div id="sparks" aria-hidden="true"></div>
 <main>
   <div class="top">
     <div class="pizza">🍕</div>
@@ -102,7 +104,10 @@ main{min-height:100vh;min-height:100svh}
       <!-- brasas -->
       <ellipse class="emb" cx="165" cy="230" rx="62" ry="10" fill="#ff5a00"/>
       <ellipse class="emb" cx="165" cy="229" rx="38" ry="6" fill="#ffb21f"/>
-      <!-- llamas -->
+      <!-- troncos de frente -->
+      <g transform="rotate(-24 165 222)"><rect x="80" y="214" width="170" height="19" rx="9" fill="url(#gLog)"/><rect x="86" y="216" width="158" height="3" rx="1.5" fill="#8a5a3a" opacity=".55"/></g>
+      <g transform="rotate(24 165 222)"><rect x="80" y="214" width="170" height="19" rx="9" fill="url(#gLog)"/><rect x="86" y="216" width="158" height="3" rx="1.5" fill="#8a5a3a" opacity=".55"/></g>
+      <!-- llamas (por encima de la leña) -->
       <g transform="translate(165 228)">
         <g class="fl f1"><path d="M0 0C-46-6-58-52-34-92-30-66-22-62-18-86-12-120 6-130 4-168 26-134 40-100 38-70 54-84 60-30 36-8 24 0 0 0 0 0Z" fill="url(#gF1)"/></g>
         <g class="fl f2"><path d="M0 0C-34-4-42-40-24-72-20-52-14-50-10-68-6-96 6-104 4-134 20-108 30-82 28-56 40-66 42-24 26-6 16 0 0 0 0 0Z" fill="url(#gF2)"/></g>
@@ -112,37 +117,34 @@ main{min-height:100vh;min-height:100svh}
         <g class="fl t2" transform="translate(34 0)"><path d="M0 0C-12-4-14-24-6-40 0-28 4-28 6-36 14-24 14-8 8-2 5 0 0 0 0 0Z" fill="url(#gF1)"/></g>
         <g class="fl t3" transform="translate(-12 0)"><path d="M0 0C-9-3-10-20-4-32 0-22 3-22 5-30 10-20 10-6 6-1 3 0 0 0 0 0Z" fill="url(#gF3)"/></g>
       </g>
-      <!-- troncos de frente -->
-      <g transform="rotate(-24 165 222)"><rect x="80" y="214" width="170" height="19" rx="9" fill="url(#gLog)"/><rect x="86" y="216" width="158" height="3" rx="1.5" fill="#8a5a3a" opacity=".55"/></g>
-      <g transform="rotate(24 165 222)"><rect x="80" y="214" width="170" height="19" rx="9" fill="url(#gLog)"/><rect x="86" y="216" width="158" height="3" rx="1.5" fill="#8a5a3a" opacity=".55"/></g>
-      <rect x="155" y="196" width="20" height="46" rx="9" fill="url(#gLog)"/>
     </svg>
   </div>
 </main>
 <script>
 (function(){
-  var box=document.getElementById('fire');
-  if(!box||!box.animate)return;
+  var fire=document.getElementById('fire'),box=document.getElementById('sparks');
+  if(!fire||!box||!box.animate)return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var cols=['#fff2b0','#ffd24a','#ffa21f','#ff7a1a','#ff5a1a'];
+  var cols=['#ffd21f','#ffbf1f','#ff9a1a','#ff7a1a','#ff4a1a','#e5251b'];
   function spark(){
     if(document.hidden)return;
-    var W=box.clientWidth,H=box.clientHeight;
-    var x0=W/2+(Math.random()*2-1)*34,y0=H-70-Math.random()*40;
+    var W=box.clientWidth,r=fire.getBoundingClientRect();
+    var x0=W/2+(Math.random()*2-1)*70,y0=r.bottom-90-Math.random()*40;
     var len=7+Math.random()*12,wd=1.2+Math.random()*1.4,c=cols[Math.floor(Math.random()*cols.length)];
-    var rise=120+Math.random()*(H-60),dx=(Math.random()*2-1)*70,ang=dx*.35;
+    var sd=(Math.random()<.5?-1:1)*Math.pow(Math.random(),2.6),side=Math.abs(sd),dx=sd*190,ang=dx*.35,q=Math.random(),up=side<.3,reach=(q<(up?.1:.4)?.22+Math.random()*.25:q<(up?.28:.75)?.5+Math.random()*.25:1)*(1-side*.7),rise=(y0+30+Math.random()*30)*reach;
     var d=document.createElement('i');
     d.style.cssText='position:absolute;left:0;top:0;width:'+wd+'px;height:'+len+'px;border-radius:2px;background:linear-gradient(to top,rgba(255,255,255,0),'+c+');box-shadow:0 0 8px 2px '+c+';opacity:0;z-index:1';
     box.appendChild(d);
-    var dur=1800+Math.random()*2200,wob=(Math.random()*2-1)*16;
+    var dur=Math.max(1500,rise*8)+Math.random()*1800,wob=(Math.random()*2-1)*22;
     d.animate([
       {transform:'translate('+x0+'px,'+y0+'px) rotate('+(ang*.4)+'deg)',opacity:0},
       {transform:'translate('+(x0+dx*.25+wob)+'px,'+(y0-rise*.25)+'px) rotate('+ang*.6+'deg)',opacity:1,offset:.12},
-      {transform:'translate('+(x0+dx*.6-wob)+'px,'+(y0-rise*.6)+'px) rotate('+ang+'deg)',opacity:.85,offset:.55},
+      {transform:'translate('+(x0+dx*.6-wob)+'px,'+(y0-rise*.6)+'px) rotate('+ang+'deg)',opacity:.8,offset:.6},
+      {transform:'translate('+(x0+dx*.85)+'px,'+(y0-rise*.85)+'px) rotate('+ang+'deg)',opacity:.5,offset:.85},
       {transform:'translate('+(x0+dx)+'px,'+(y0-rise)+'px) rotate('+ang+'deg) scale(.4)',opacity:0}
     ],{duration:dur,easing:'ease-out'}).onfinish=function(){d.remove()};
   }
-  setInterval(spark,140);
+  setInterval(spark,190);
   for(var i=0;i<8;i++)setTimeout(spark,i*90);
 })();
 </script>
