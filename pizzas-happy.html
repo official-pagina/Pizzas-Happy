@@ -133,6 +133,22 @@ small,.ideal{text-wrap:pretty}
 .mbtn{background:transparent;border:2px solid #5a3a2a;color:var(--ink);border-radius:14px;padding:11px 4px;font-weight:bold;font-family:inherit;font-size:.9rem;cursor:pointer}
 .mbtn.on{border-color:var(--yel);background:rgba(255,210,31,.14);color:var(--yel)}
 </style>
+<style id="ph-mejoras">
+.combo,.fl,.cart{background:rgba(38,17,8,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.fl{border:2px solid #e0a85a}
+#p-combos:has(.combo.on) .combo:not(.on),.flavors:has(.fl.sel~.fl.sel) .fl:not(.sel),.flavors:has(.badges u+u) .fl:not(.sel),.conf.done{opacity:.3;transition:opacity .35s}
+.conf.done{background:transparent;color:#8affb5;border-color:#25d366;box-shadow:none}
+.qrow{background:rgba(38,17,8,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 4px 14px rgba(0,0,0,.55);border:2px solid #e0a85a}
+.soon>*:not(.soonmsg){opacity:.8}
+.soon .qrow{border-color:#9c9488}
+.soonmsg{background:rgba(52,40,32,.9);box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.again,.locbtn,.sm,.dup,.line button.dup{background:rgba(38,17,8,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.tab[data-soon],.tabs.glow .tab[data-soon]{background:rgba(52,40,32,.88);box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.tab.on[data-soon]{background:rgba(70,58,48,.92)}
+.tab{box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.slot{background:rgba(30,14,7,.7);border-color:#8a5a34}
+input,textarea{background:#1f0e06;border-color:#8a5a34}
+</style>
 </head>
 <body>
 <main>
@@ -295,7 +311,7 @@ function renderCart(){
   confirmed=false;
   $('again').style.display=hasItems()?'block':'none';
   $('conf').style.display=hasItems()?'block':'none';
-  $('conf').textContent='Confirmar pedido';
+  $('conf').textContent='Confirmar pedido';$('conf').classList.remove('done');
   renderMode();upd();
 }
 var FEE=30,FREEFROM=200;
@@ -526,7 +542,7 @@ $('loc').onclick=function(){
     st.textContent=m;
   },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 };
-$('conf').onclick=function(){confirmed=true;this.textContent='Pedido confirmado';wantMore=false;guide()};
+$('conf').onclick=function(){confirmed=true;this.textContent='Pedido confirmado';this.classList.add('done');wantMore=false;guide()};
 $('again').onclick=function(){wantMore=true;guide();window.scrollTo({top:0,behavior:'smooth'});hint('Elige qué más quieres pedir: combos, rebanadas o bebidas')};
 ['nm','ad','nt'].forEach(function(i){$(i).addEventListener('input',function(){this.className='';if(ready())$('miss').className='miss';else if($('miss').className==='miss on')$('miss').textContent=missTxt();upd()})});
 $('send').onclick=function(e){
@@ -548,6 +564,20 @@ $('send').onclick=function(e){
   },1500);
 };
 renderEx();renderFl();renderCart();
+/* navidad: cualquier botón que se presione suelta luces hacia el paso que sigue */
+(function(){
+  document.addEventListener('click',function(e){
+    var mine=window._tr||0;
+    
+    var b=e.target.closest&&e.target.closest('button,.combo,.slot');
+    if(!b||b.disabled||b.hasAttribute('data-soon')||b.id==='send'||b.id==='look'||b.closest('#tabs')||(b.hasAttribute('data-q')&&+b.getAttribute('data-v')>0))return;
+    setTimeout(function(){
+      if((window._tr||0)!==mine||!stage)return;
+      window._tr=(window._tr||0)+1;
+      trail(stage,stage,8);
+    },40);
+  },true);
+})();
 </script>
 </body>
 </html>
