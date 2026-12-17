@@ -148,5 +148,27 @@ main{min-height:100vh;min-height:100svh;position:relative;z-index:1}
   for(var i=0;i<8;i++)setTimeout(spark,i*90);
 })();
 </script>
+<script src="navidad.js"></script>
+<script>
+/* CONTADOR DE VISITAS (GoatCounter, gratis). Pon aquí tu código de cuenta, por ejemplo 'pizzashappy'; vacío = apagado */
+(function () {
+  var C = 'pizzashappy';
+  if (!C) return;
+  var tipo = 'primera-vez';
+  try { if (localStorage.getItem('ph_n')) tipo = 'regresa'; else localStorage.setItem('ph_n', '1'); } catch (e) { }
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://' + C + '.goatcounter.com/count');
+  document.head.appendChild(s);
+  var enviado = false;
+  try { enviado = sessionStorage.getItem('ph_s'); sessionStorage.setItem('ph_s', '1'); } catch (e) { }
+  if (enviado) return;
+  var t = setInterval(function () {
+    if (!window.goatcounter || !window.goatcounter.count) return;
+    clearInterval(t);
+    window.goatcounter.count({ path: 'visitante/' + tipo, title: tipo === 'regresa' ? 'Teléfono que regresa' : 'Primera vez de ese teléfono', event: true });
+  }, 200);
+  setTimeout(function () { clearInterval(t); }, 10000);
+})();
+</script>
 </body>
 </html>
